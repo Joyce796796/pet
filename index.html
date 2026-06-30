@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>经典网络宠物 - 猫咪卧室</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: "Courier New", monospace;
+  background: #ffd6e7;
+}
+.bedroom {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(to bottom, #ffe4ec 0%, #ffe4ec 60%, #f5d5c0 60%, #f5d5c0 100%);
+  overflow: hidden;
+}
+.floor {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(to bottom, #d4a574, #c89666);
+}
+.carpet {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 25%;
+  background: radial-gradient(ellipse, #ff9ec7 0%, #ff7eb3 70%, #e85a9b 100%);
+  border-radius: 50%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.carpet::before {
+  content: "";
+  position: absolute;
+  top: 20%;
+  left: 20%;
+  width: 60%;
+  height: 60%;
+  border: 3px dashed rgba(255,255,255,0.4);
+  border-radius: 50%;
+}
+.window {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 250px;
+  height: 200px;
+  background: linear-gradient(to bottom, #87ceeb 0%, #87ceeb 60%, #90ee90 60%, #90ee90 100%);
+  border: 8px solid #8b4513;
+  border-radius: 8px;
+  box-shadow: inset 0 0 20px rgba(255,255,255,0.5);
+}
+.window::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #8b4513;
+  transform: translateY(-50%);
+}
+.window::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: #8b4513;
+  transform: translateX(-50%);
+}
+.sun {
+  position: absolute;
+  top: 15%;
+  right: 20%;
+  width: 40px;
+  height: 40px;
+  background: #ffeb3b;
+  border-radius: 50%;
+  box-shadow: 0 0 20px #ffeb3b;
+}
+.curtain {
+  position: absolute;
+  top: 8%;
+  width: 80px;
+  height: 220px;
+  background: linear-gradient(to right, #ffb6c1, #ff69b4);
+  border-radius: 0 0 40px 40px;
+}
+.curtain.left { left: calc(50% - 160px); }
+.curtain.right { left: calc(50% + 80px); }
+.bed {
+  position: absolute;
+  bottom: 25%;
+  left: 5%;
+  width: 200px;
+  height: 120px;
+  background: linear-gradient(to bottom, #ff69b4, #ff1493);
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.bed::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  background: #ff1493;
+  border-radius: 10px 10px 0 0;
+}
+.pillow {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 60px;
+  height: 40px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+.food-bowl {
+  position: absolute;
+  bottom: 15%;
+  right: 10%;
+  width: 80px;
+  height: 40px;
+  background: linear-gradient(to bottom, #ff6347, #dc143c);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+.food-bowl::before {
+  content: "🍖";
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+}
+
+/* 猫砂盆 */
+.litter-box {
+  position: absolute;
+  bottom: 12%;
+  left: 35%;
+  width: 100px;
+  height: 50px;
+  background: linear-gradient(to bottom, #a0826d, #7a6252);
+  border-radius: 8px 8px 12px 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  border: 3px solid #5a4030;
+  z-index: 5;
+}
+.litter-box::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  background: repeating-linear-gradient(
+    45deg,
+    #e8d5b7,
+    #e8d5b7 3px,
+    #d4c0a0 3px,
+    #d4c0a0 6px
+  );
+  border-radius: 4px;
+}
+.litter-box::after {
+  content: "🚽";
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+}
+
+.cat {
+  position: absolute;
+  bottom: 20%;
+  left: 50%;
+  font-size: 60px;
+  transition: left 4s ease-in-out, bottom 1s ease-in-out;
+  cursor: pointer;
+  z-index: 10;
+}
+.cat.walk-left { transform: scaleX(-1); }
+.cat.walk-right { transform: scaleX(1); }
+.cat.sleeping { animation: sleep-breathe 3s infinite ease-in-out; }
+@keyframes sleep-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.cat.on-bed {
+  bottom: 38%;
+  left: 8%;
+}
+.cat.eating { animation: eat 1s infinite; }
+@keyframes eat {
+  0%, 100% { transform: scale(1) rotate(0); }
+  50% { transform: scale(1.1) rotate(-5deg); }
+}
+.cat.playing { animation: pounce 1.2s infinite; }
+@keyframes pounce {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-20px) rotate(-10deg); }
+  75% { transform: translateY(-20px) rotate(10deg); }
+}
+.cat.peeing { animation: pee 1.5s infinite ease-in-out; }
+@keyframes pee {
+  0%, 100% { transform: scale(1) rotate(0); }
+  50% { transform: scale(0.95) rotate(3deg); }
+}
+.yarn {
+  position: absolute;
+  bottom: 20%;
+  right: 40%;
+  font-size: 50px;
+  opacity: 0;
+  transition: opacity 1s, right 4s ease-in-out;
+}
+.yarn.show { opacity: 1; }
+.yarn.rolling { animation: roll 2s infinite linear; }
+@keyframes roll {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.controls {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 100;
+}
+.btn {
+  padding: 10px 16px;
+  background: linear-gradient(145deg, #fff, #ffd6e7);
+  border: 3px solid #ff69b4;
+  border-radius: 25px;
+  font-family: inherit;
+  font-weight: bold;
+  font-size: 13px;
+  color: #c71585;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #ff1493;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #ff1493;
+}
+.btn.toilet-btn {
+  background: linear-gradient(145deg, #fff, #e0f0ff);
+  border-color: #4a90d9;
+  color: #2a5a8a;
+  box-shadow: 0 4px 0 #3a70b0;
+}
+.btn.toilet-btn:active {
+  box-shadow: 0 1px 0 #3a70b0;
+}
+.btn.restart-btn {
+  background: linear-gradient(145deg, #fff, #e0ffe0);
+  border-color: #4caf50;
+  color: #2e7d32;
+  box-shadow: 0 4px 0 #388e3c;
+}
+.btn.restart-btn:active {
+  box-shadow: 0 1px 0 #388e3c;
+}
+.stats {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(255,255,255,0.92);
+  padding: 15px;
+  border-radius: 15px;
+  border: 3px solid #ff69b4;
+  z-index: 100;
+  min-width: 180px;
+}
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #c71585;
+}
+.stat-row:last-child { margin-bottom: 0; }
+.stat-row.health-row { color: #d32f2f; }
+.stat-row.bladder-row { color: #f57c00; }
+.stat-row.bladder-row.critical {
+  animation: bladderPulse 1s infinite;
+}
+@keyframes bladderPulse {
+  0%, 100% { background: transparent; }
+  50% { background: rgba(255,0,0,0.15); }
+}
+.bar {
+  width: 100px;
+  height: 12px;
+  background: #ffe4ec;
+  border: 2px solid #ff69b4;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+.bar.health-bar { border-color: #d32f2f; }
+.bar.bladder-bar { border-color: #f57c00; }
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(to right, #ff69b4, #ff1493);
+  transition: width 0.6s;
+}
+.bar-fill.health-fill {
+  background: linear-gradient(to right, #ef5350, #c62828);
+}
+.bar-fill.bladder-fill {
+  background: linear-gradient(to right, #ffb74d, #e65100);
+}
+.bladder-timer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 80px;
+  font-weight: bold;
+  color: #ff0000;
+  text-shadow: 3px 3px 0 #8b0000, -3px -3px 0 #8b0000, 3px -3px 0 #8b0000, -3px 3px 0 #8b0000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+.bladder-timer.show {
+  opacity: 1;
+  animation: timerPulse 1s infinite;
+}
+@keyframes timerPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.15); }
+}
+.uh-oh {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 120px;
+  font-weight: bold;
+  color: #ff0000;
+  text-shadow: 5px 5px 0 #8b0000, -5px -5px 0 #8b0000, 5px -5px 0 #8b0000, -5px 5px 0 #8b0000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+.uh-oh.show {
+  animation: uhOhPulse 1s infinite;
+  opacity: 1;
+}
+@keyframes uhOhPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.1); }
+}
+.msg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.8);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 0.6s;
+  pointer-events: none;
+  z-index: 500;
+}
+.msg.show { opacity: 1; }
+.reset {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background: transparent;
+  border: none;
+  color: #c71585;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+  z-index: 100;
+}
+</style>
+</head>
+<body>
+<div class="bedroom">
+  <div class="floor"></div>
+  <div class="carpet"></div>
+  <div class="window">
+    <div class="sun"></div>
+  </div>
+  <div class="curtain left"></div>
+  <div class="curtain right"></div>
+  <div class="bed">
+    <div class="pillow"></div>
+  </div>
+  <div class="food-bowl"></div>
+  <div class="litter-box" id="litterBox"></div>
+  <div class="cat" id="cat">🐱</div>
+  <div class="yarn" id="yarn">🧶</div>
+
+  <div class="stats">
+    <div class="stat-row">🍚<div class="bar"><div class="bar-fill" id="hunger"></div></div></div>
+    <div class="stat-row">😊<div class="bar"><div class="bar-fill" id="happy"></div></div></div>
+    <div class="stat-row">💤<div class="bar"><div class="bar-fill" id="energy"></div></div></div>
+    <div class="stat-row">🛁<div class="bar"><div class="bar-fill" id="hygiene"></div></div></div>
+    <div class="stat-row health-row">❤️<div class="bar health-bar"><div class="bar-fill health-fill" id="health"></div></div></div>
+    <div class="stat-row bladder-row" id="bladderRow">💧<div class="bar bladder-bar"><div class="bar-fill bladder-fill" id="bladder"></div></div></div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" onclick="doAction('feed')">🍚 喂食</button>
+    <button class="btn" onclick="doAction('play')">🧶 玩耍</button>
+    <button class="btn" onclick="doAction('sleep')">💤 睡觉</button>
+    <button class="btn" onclick="doAction('clean')">🛁 洗澡</button>
+    <button class="btn" onclick="doAction('medicine')">💊 吃药</button>
+    <button class="btn" onclick="doAction('discipline')">💢 管教</button>
+    <button class="btn toilet-btn" onclick="doAction('toilet')">🚽 厕所</button>
+    <button class="btn restart-btn" onclick="restartGame()">🔄 Restart</button>
+  </div>
+
+  <div class="bladder-timer" id="bladderTimer"></div>
+  <div class="uh-oh" id="uhoh">Uh Oh!</div>
+  <div class="msg" id="msg"></div>
+  <button class="reset" onclick="resetPet()">🔄 重置宠物</button>
+</div>
+
+<script>
+const defaultState = {
+  hunger: 80, happy: 80, energy: 80, hygiene: 80,
+  health: 100, bladder: 0,
+  weight: 5, age: 0,
+  alive: true, sleeping: false, sick: false,
+  lastTick: Date.now(), birthTime: Date.now(),
+  bladderMaxTime: null,
+  catState: 'idle', onBed: false
+};
+
+let state = loadState();
+const catEl = document.getElementById('cat');
+const yarnEl = document.getElementById('yarn');
+const msgEl = document.getElementById('msg');
+const uhohEl = document.getElementById('uhoh');
+const bladderTimerEl = document.getElementById('bladderTimer');
+const bladderRowEl = document.getElementById('bladderRow');
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem('webpet-cat-v2'));
+    if (s) return { ...defaultState, ...s };
+  } catch(e) {}
+  return { ...defaultState };
+}
+function saveState() {
+  localStorage.setItem('webpet-cat-v2', JSON.stringify(state));
+}
+
+function showMsg(text) {
+  msgEl.textContent = text;
+  msgEl.classList.add('show');
+  clearTimeout(showMsg._t);
+  showMsg._t = setTimeout(() => msgEl.classList.remove('show'), 2500);
+}
+
+function clamp(v) { return Math.max(0, Math.min(100, v)); }
+
+function moveCat(targetLeft, targetBottom, callback) {
+  const currentLeft = parseFloat(catEl.style.left) || 50;
+  const direction = targetLeft > currentLeft ? 'walk-right' : 'walk-left';
+  catEl.className = 'cat ' + direction;
+  catEl.style.left = targetLeft + '%';
+  catEl.style.bottom = targetBottom + '%';
+  setTimeout(() => {
+    if (callback) callback();
+  }, 4000);
+}
+
+function randomWalk() {
+  if (state.sleeping || state.catState !== 'idle') return;
+  const targetLeft = 20 + Math.random() * 60;
+  const targetBottom = 18 + Math.random() * 5;
+  state.catState = 'walking';
+  moveCat(targetLeft, targetBottom, () => {
+    state.catState = 'idle';
+    saveState();
+  });
+}
+
+function doAction(type) {
+  if (!state.alive) { showMsg('它已经离开了...'); return; }
+
+  switch(type) {
+    case 'feed':
+      if (state.sleeping) { showMsg('它在睡觉!'); return; }
+      state.hunger = clamp(state.hunger + 25);
+      state.weight += 0.3;
+      state.hygiene = clamp(state.hygiene - 5);
+      showMsg('好吃!');
+      state.catState = 'walking';
+      moveCat(80, 18, () => {
+        catEl.className = 'cat eating';
+        setTimeout(() => {
+          catEl.className = 'cat';
+          state.catState = 'idle';
+          saveState();
+        }, 3500);
+      });
+      break;
+
+    case 'play':
+      if (state.sleeping) { showMsg('它在睡觉!'); return; }
+      if (state.energy < 15) { showMsg('太累了...'); return; }
+      yarnEl.classList.add('show', 'rolling');
+      yarnEl.style.right = '40%';
+      setTimeout(() => {
+        const willPlay = Math.random() > 0.3;
+        if (willPlay) {
+          state.happy = clamp(state.happy + 20);
+          state.energy = clamp(state.energy - 15);
+          state.hunger = clamp(state.hunger - 8);
+          showMsg('开心!');
+          state.catState = 'walking';
+          moveCat(50, 20, () => {
+            catEl.className = 'cat playing';
+            setTimeout(() => {
+              catEl.className = 'cat';
+              yarnEl.classList.remove('show', 'rolling');
+              state.catState = 'idle';
+              saveState();
+            }, 5000);
+          });
+        } else {
+          showMsg('不想玩...');
+          uhohEl.classList.add('show');
+          setTimeout(() => {
+            uhohEl.classList.remove('show');
+            yarnEl.classList.remove('show', 'rolling');
+          }, 4500);
+        }
+      }, 2000);
+      break;
+
+    case 'sleep':
+      if (state.sleeping) {
+        state.sleeping = false;
+        showMsg('起床啦!');
+        const willGetUp = Math.random() > 0.5;
+        if (willGetUp) {
+          setTimeout(() => {
+            state.onBed = false;
+            catEl.classList.remove('on-bed', 'sleeping');
+            moveCat(50, 20, () => {
+              state.catState = 'idle';
+              saveState();
+            });
+          }, 1500);
+        } else {
+          state.onBed = true;
+          catEl.classList.remove('sleeping');
+          showMsg('还想睡...');
+        }
+      } else {
+        state.sleeping = true;
+        showMsg('晚安...');
+        state.catState = 'walking';
+        moveCat(8, 38, () => {
+          catEl.classList.add('on-bed', 'sleeping');
+          state.onBed = true;
+          state.catState = 'sleeping';
+          saveState();
+        });
+      }
+      break;
+
+    case 'clean':
+      if (state.sleeping) { showMsg('它在睡觉!'); return; }
+      state.hygiene = clamp(state.hygiene + 30);
+      state.happy = clamp(state.happy - 5);
+      showMsg('干净了!');
+      break;
+
+    case 'medicine':
+      if (!state.sick) { showMsg('没生病'); return; }
+      state.health = clamp(state.health + 30);
+      state.sick = state.health < 60;
+      showMsg('好多了!');
+      break;
+
+    case 'discipline':
+      if (state.sleeping) { showMsg('它在睡觉!'); return; }
+      if (state.onBed && !state.sleeping) {
+        showMsg('下来!');
+        state.onBed = false;
+        catEl.classList.remove('on-bed');
+        moveCat(50, 20, () => {
+          state.catState = 'idle';
+          saveState();
+        });
+      } else {
+        state.happy = clamp(state.happy - 15);
+        state.weight = Math.max(1, state.weight - 0.5);
+        showMsg('被骂了...');
+      }
+      break;
+
+    case 'toilet':
+      if (state.sleeping) { showMsg('它在睡觉!'); return; }
+      if (state.bladder < 5) { showMsg('不需要...'); return; }
+      state.catState = 'walking';
+      moveCat(40, 15, () => {
+        catEl.className = 'cat peeing';
+        showMsg('上厕所...');
+        setTimeout(() => {
+          state.bladder = 0;
+          state.bladderMaxTime = null;
+          state.hygiene = clamp(state.hygiene - 3);
+          showMsg('舒服了~');
+          catEl.className = 'cat';
+          state.catState = 'idle';
+          moveCat(50, 20, () => {
+            saveState();
+          });
+        }, 4000);
+      });
+      break;
+  }
+  saveState();
+  render();
+}
+
+function tick() {
+  const now = Date.now();
+  const dt = (now - state.lastTick) / 1000;
+  state.lastTick = now;
+
+  if (!state.alive) { render(); return; }
+
+  const decay = dt * 0.3;
+
+  state.hunger = clamp(state.hunger - decay);
+  state.happy = clamp(state.happy - decay * 0.6);
+  state.hygiene = clamp(state.hygiene - decay * 0.4);
+
+  if (!state.sleeping) {
+    state.bladder = clamp(state.bladder + decay * 1.5);
+  } else {
+    state.bladder = clamp(state.bladder + decay * 0.5);
+  }
+
+  // 憋尿值满后 20 秒死亡判定
+  if (state.bladder >= 100) {
+    if (!state.bladderMaxTime) {
+      state.bladderMaxTime = now;
+    } else {
+      const elapsed = (now - state.bladderMaxTime) / 1000;
+      if (elapsed >= 20) {
+        state.alive = false;
+        showMsg('憋死了... 💀');
+      }
+    }
+  } else {
+    state.bladderMaxTime = null;
+  }
+
+  if (state.sleeping) {
+    state.energy = clamp(state.energy + decay * 2);
+    if (state.energy >= 100) {
+      state.sleeping = false;
+      showMsg('自然醒了!');
+      if (Math.random() > 0.5) {
+        setTimeout(() => {
+          state.onBed = false;
+          catEl.classList.remove('on-bed', 'sleeping');
+          moveCat(50, 20, () => {
+            state.catState = 'idle';
+            saveState();
+          });
+        }, 2000);
+      } else {
+        state.onBed = true;
+        catEl.classList.remove('sleeping');
+      }
+    }
+  } else {
+    state.energy = clamp(state.energy - decay * 0.5);
+  }
+
+  if (state.hunger < 20 || state.hygiene < 20) {
+    state.health = clamp(state.health - decay * 0.5);
+  } else {
+    state.health = clamp(state.health + decay * 0.2);
+  }
+  state.sick = state.health < 60;
+
+  if (state.hunger <= 0 && state.health <= 0) {
+    state.alive = false;
+    showMsg('再见了...');
+  }
+
+  state.age = Math.floor((now - state.birthTime) / 60000);
+
+  if (state.catState === 'idle' && !state.sleeping && Math.random() < 0.03) {
+    randomWalk();
+  }
+
+  saveState();
+  render();
+}
+
+function render() {
+  document.getElementById('hunger').style.width = state.hunger + '%';
+  document.getElementById('happy').style.width = state.happy + '%';
+  document.getElementById('energy').style.width = state.energy + '%';
+  document.getElementById('hygiene').style.width = state.hygiene + '%';
+  document.getElementById('health').style.width = state.health + '%';
+  document.getElementById('bladder').style.width = state.bladder + '%';
+
+  // 憋尿值满后倒计时显示 (20秒)
+  if (state.bladder >= 100 && state.bladderMaxTime && state.alive) {
+    const remaining = Math.max(0, 20 - (Date.now() - state.bladderMaxTime) / 1000);
+    bladderTimerEl.textContent = '💀 ' + remaining.toFixed(1) + 's';
+    bladderTimerEl.classList.add('show');
+    bladderRowEl.classList.add('critical');
+  } else {
+    bladderTimerEl.classList.remove('show');
+    bladderRowEl.classList.remove('critical');
+  }
+
+  if (state.sleeping) {
+    catEl.textContent = '😴';
+  } else if (!state.alive) {
+    catEl.textContent = '🙀';
+  } else if (state.bladder >= 90) {
+    catEl.textContent = '🫣';
+  } else if (state.sick) {
+    catEl.textContent = '🙀';
+  } else if (state.hunger < 25) {
+    catEl.textContent = '😿';
+  } else if (state.happy < 25) {
+    catEl.textContent = '😾';
+  } else if (state.happy > 80) {
+    catEl.textContent = '😸';
+  } else {
+    catEl.textContent = '🐱';
+  }
+}
+
+function restartGame() {
+  if (!confirm('Restart the game? All progress will be lost.')) return;
+  localStorage.removeItem('webpet-cat-v2');
+  state = { ...defaultState, lastTick: Date.now(), birthTime: Date.now() };
+  saveState();
+  catEl.className = 'cat';
+  catEl.style.left = '50%';
+  catEl.style.bottom = '20%';
+  yarnEl.classList.remove('show', 'rolling');
+  uhohEl.classList.remove('show');
+  bladderTimerEl.classList.remove('show');
+  bladderRowEl.classList.remove('critical');
+  render();
+  showMsg('🎉 New Game Started!');
+}
+
+function resetPet() {
+  if (!confirm('确定要重置宠物吗？')) return;
+  localStorage.removeItem('webpet-cat-v2');
+  state = { ...defaultState, lastTick: Date.now(), birthTime: Date.now() };
+  saveState();
+  catEl.className = 'cat';
+  catEl.style.left = '50%';
+  catEl.style.bottom = '20%';
+  bladderTimerEl.classList.remove('show');
+  bladderRowEl.classList.remove('critical');
+  render();
+  showMsg('新生命诞生!');
+}
+
+render();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
